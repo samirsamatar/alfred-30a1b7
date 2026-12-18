@@ -105,7 +105,6 @@ function listen(){Orb.ripple();if(convo&&!textOnly||Orb.mode==='think'&&!textOnl
 function ask(t,quietly){t=t.trim();if(!t)return;Orb.shock(.6);if(!quietly)line(t,1);lastTalk=performance.now();if(convo){try{convo.sendUserMessage(t);if(textOnly)mode('think');return}catch{}}pending.push(t);if(Orb.mode!=='think')dial(true)}
 const jarvis=t=>ask('Please pass this to Jarvis as a request with ask_jarvis, word for word: '+t,1);
 $('orb').onclick=$('mic').onclick=listen;$('talk').onsubmit=e=>{e.preventDefault();const t=$('ask').value;$('ask').value='';ask(t)};$('ask').oninput=()=>Orb.shock(.1);
-addEventListener('keydown',e=>{if(e.code==='Space'&&tab==='alfred'&&!e.repeat&&(e.target===document.body||e.target===$('orb'))){e.preventDefault();listen()}});
 
 /* ---------- schedule, to do, notes, dates ---------- */
 let dayN=0;

@@ -56,7 +56,7 @@ svg.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;str
 
 <style>
 #stage{display:grid;justify-items:center;gap:14px;position:relative}#orb{width:100%;height:clamp(290px,52vh,600px);display:block;cursor:pointer;touch-action:manipulation}
-#say{min-height:68px;max-width:34ch;text-align:center;font-size:clamp(19px,2.3vw,25px);line-height:1.34;letter-spacing:-.02em;text-wrap:balance;margin:-6px 0 4px;max-width:44ch}#say.me{color:var(--mute)}
+#say{height:calc(1.34em*3 + 2px);overflow:auto;scrollbar-width:none;display:grid;align-content:safe center;max-width:34ch;text-align:center;font-size:clamp(19px,2.3vw,25px);line-height:1.34;letter-spacing:-.02em;text-wrap:balance;margin:-6px 0 4px;max-width:44ch}#say.me{color:var(--mute)}
 #talk{display:flex;align-items:center;gap:6px;width:min(620px,100%);padding:7px;border-radius:99px;background:rgba(255,255,255,.06);box-shadow:inset 0 1px rgba(255,255,255,.09),inset 0 0 0 1px rgba(255,255,255,.05)}#talk input{flex:1;background:none;border:0;height:48px;padding:0 8px 0 14px;font-size:16px;outline:0}#talk:focus-within{box-shadow:inset 0 0 0 1.5px rgba(224,189,120,.6)}
 .rnd{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);transition:.25s}.rnd:hover{background:rgba(255,255,255,.16)}.rnd.p{background:var(--ink);color:#0a0a0b}.rnd.live{background:var(--gold);color:#17130a}[hidden]{display:none!important}
 #voice{position:absolute;right:0;top:0;color:var(--mute);font-size:14px}
@@ -152,6 +152,6 @@ dialog{border:0;padding:0;color:var(--ink);background:#18181a;border-radius:26px
 <script src="https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.26.0/dist/lib.iife.js" defer></script>
 <script src="land.js"></script>
 <script src="orb.js?v=2"></script>
-<script src="boot.js?v=2"></script>
+<script src="boot.js?v=3"></script>
 </body>
 </html>
