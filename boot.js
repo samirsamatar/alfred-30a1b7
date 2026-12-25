@@ -15,7 +15,7 @@
     window.DATA=data;window.PRIV=JSON.parse(dec.decode(await open(ck,sealed)));window.PLACES=PRIV.places;window.VAULT={ck,token,reload:()=>readData(p)};keep(p);
   }
   const load=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.body.append(e)});
-  const start=async()=>{$('lock').hidden=true;document.body.classList.add('ready');for(const s of['store.js','map.js','app.js'])await load(s+'?v=3')};
+  const start=async()=>{$('lock').hidden=true;document.body.classList.add('ready');for(const s of['store.js','map.js','app.js','money.js'])await load(s+'?v=4')};
   const ask=t=>{$('boot').remove();$('lock').hidden=false;$('lockMsg').textContent=t||'';$('lockKey').focus()};
   $('lockForm').onsubmit=async e=>{e.preventDefault();const p=$('lockKey').value.trim();if(!p)return;$('lockMsg').textContent='Opening';try{await unlock(p);start()}catch(x){$('lockMsg').textContent=x.name==='OperationError'?"That key didn't fit, sir.":'I could not load your data. Try again.'}};
   if(pass)try{await unlock(pass);return start()}catch(e){return ask(e.name==='OperationError'?"That key didn't fit, sir.":'I could not load your data. Check your connection and try again.')}

@@ -6,7 +6,7 @@ const ease=(el,to,f=eur)=>{const a=el._v||0,t0=performance.now();el._v=to;if(sti
 let tt;const toast=(m,b,fn)=>{const [s,x]=$('toast').children;s.textContent=m;x.textContent=b||'OK';x.onclick=()=>{$('toast').classList.remove('on');fn&&fn()};$('toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('on'),5200)};
 
 /* ---------- tabs ---------- */
-const TABS=[['alfred','Alfred','M3 12h1.5M7 8v8M10.5 4.5v15M14 7.5v9M17.5 10v4M21 12h-.5'],['days','Daily goals','M20.5 12.5 12 21l-8.5-8.5a5 5 0 0 1 8.5-5 5 5 0 0 1 8.5 5Z'],['dolcessi','Dolcessi','M12 21s-7-6-7-11.5a7 7 0 0 1 14 0C19 15 12 21 12 21ZM14.5 9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0'],['japan','Japan','m3 13 18-8-6 16-3.5-6.5L3 13Z'],['team','Team','M12 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM5 20a7 7 0 0 1 14 0M4.5 8v3M19.5 8v3']];
+const TABS=[['alfred','Alfred','M3 12h1.5M7 8v8M10.5 4.5v15M14 7.5v9M17.5 10v4M21 12h-.5'],['days','Daily goals','M20.5 12.5 12 21l-8.5-8.5a5 5 0 0 1 8.5-5 5 5 0 0 1 8.5 5Z'],['dolcessi','Dolcessi','M12 21s-7-6-7-11.5a7 7 0 0 1 14 0C19 15 12 21 12 21ZM14.5 9.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0'],['money','Money','M5 20v-6M10 20V9M15 20v-8M20 20V4'],['japan','Japan','m3 13 18-8-6 16-3.5-6.5L3 13Z'],['team','Team','M12 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6ZM5 20a7 7 0 0 1 14 0M4.5 8v3M19.5 8v3']];
 $('dock').insertAdjacentHTML('beforeend',TABS.map((t,i)=>`<button data-t="${t[0]}" aria-label="${t[1]}"><svg class="ic" viewBox="0 0 24 24"><path d="${t[2]}"/></svg><span>${t[1]}</span></button>`).join(''));
 let tab='';const dot=()=>{const n=TABS.findIndex(t=>t[0]===tab);$('dock').firstElementChild.style.transform=innerWidth>760?`translateY(${n*56}px)`:`translateX(${n*56}px)`};
 function go(id,quiet){if(!TABS.some(t=>t[0]===id))id='alfred';if(id===tab)return;tab=id;const n=TABS.findIndex(t=>t[0]===id);
@@ -216,11 +216,12 @@ const ACT=[...TABS.map(t=>[t[1],'Tab',()=>go(t[0])]),...PRE.map((p,i)=>[p[0]+' r
 const find=()=>{const q=$('q').value.trim().toLowerCase();hits=ACT.filter(a=>(a[0]+' '+a[1]).toLowerCase().includes(q)).slice(0,q?20:10);cur=0;list()},list=()=>{$('res').innerHTML=hits.map((a,i)=>`<button class="${i===cur?'on':''}" data-i="${i}"><span>${esc(a[0])}</span><small>${a[1]}</small></button>`).join('')||'<p class="s" style="padding:16px">Nothing by that name</p>';$('res').querySelector('.on')?.scrollIntoView({block:'nearest'})},run=i=>{$('pal').close();hits[i]?.[2]()};
 const open=()=>{$('q').value='';find();$('pal').showModal()};$('find').onclick=open;$('q').oninput=find;$('res').onclick=e=>{const b=e.target.closest('button');b&&run(+b.dataset.i)};$('pal').onclick=e=>{if(e.target===$('pal'))$('pal').close()};
 $('q').onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();cur=(cur+(e.key==='ArrowDown'?1:-1)+hits.length)%Math.max(1,hits.length);list()}if(e.key==='Enter'){e.preventDefault();run(cur)}};
-addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('pal').open?$('pal').close():open()}else if(!$('pal').open&&!/INPUT/.test(e.target.tagName)&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&+e.key>=1&&+e.key<=5)go(TABS[e.key-1][0])});
+addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();$('pal').open?$('pal').close():open()}else if(!$('pal').open&&!/INPUT/.test(e.target.tagName)&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&+e.key>=1&&+e.key<=TABS.length)go(TABS[e.key-1][0])});
 
 fresh();go(location.hash.slice(1),1);order();kits();moves();word();team();stages();days();requestAnimationFrame(spin);requestAnimationFrame(worldF);
 Store.on(c=>{if(c==='status')sync();if(c==='goals'||c==='days')days();if(c==='tdone')tasks();if(c==='notes')notes();if(c==='fund'&&tab==='japan')japan();if(c==='checks')checks();if(c==='doors'){MapView.done=Object.fromEntries(PLACES.map(p=>[p.n,outOf(p)]).filter(x=>x[1]));stages();if(walk<0&&pick===null)panel()}});
 Store.start();schedule();
+window.UI={$,esc,eur,ease,toast,iso,today,plus,ofIso,daysTo}; // for money.js
 setInterval(async()=>{try{const d=await VAULT.reload();if(d.updated===DATA.updated)return;DATA=d;fresh();schedule();tasks();kits();moves();stages();team()}catch{}},600000);
 MapView.load().then(()=>{order();if(tab==='dolcessi'){drawRoute();fitR()}}).catch(()=>toast('The street map did not load. Try refreshing.'));
 }
